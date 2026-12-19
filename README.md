@@ -2,7 +2,11 @@
 
 Every new pump.fun launch on Solana, live in your terminal, the moment it is created. Filter by dev buy, name or ticker, and see coins as they graduate from the bonding curve.
 
-[![npm version](https://img.shields.io/npm/v/pump-fun-tracker?color=14f195)](https://www.npmjs.com/package/pump-fun-tracker) [![npm downloads](https://img.shields.io/npm/dm/pump-fun-tracker)](https://www.npmjs.com/package/pump-fun-tracker) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/pump-fun-tracker/)
+[![npm version](https://img.shields.io/npm/v/pump-fun-tracker?color=14f195)](https://www.npmjs.com/package/pump-fun-tracker) [![npm downloads](https://img.shields.io/npm/dm/pump-fun-tracker)](https://www.npmjs.com/package/pump-fun-tracker) ![Node 22+](https://img.shields.io/badge/node-%E2%89%A522-5FA04E?logo=node.js&logoColor=white) ![Dependencies: 0](https://img.shields.io/badge/dependencies-0-2ea44f) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Website](https://img.shields.io/badge/website-blixtrade.github.io-8b5cf6)](https://blixtrade.github.io/pump-fun-tracker/) [![CI](https://github.com/blixtrade/pump-fun-tracker/actions/workflows/test.yml/badge.svg)](https://github.com/blixtrade/pump-fun-tracker/actions/workflows/test.yml) [![Good first issues](https://img.shields.io/github/issues/blixtrade/pump-fun-tracker/good%20first%20issue?label=good%20first%20issues&color=7c3aed)](https://github.com/blixtrade/pump-fun-tracker/labels/good%20first%20issue)
+
+<p align="center">
+  <img src="assets/demo.svg" alt="pump-fun-tracker terminal demo" width="820">
+</p>
 
 > Free and open source, part of the [Blix Trade](https://github.com/blixtrade) toolkit. For the live version with AI ratings on every coin, wallet tracking and one-click trading at 0% fees, see **[BLIX, the Solana memecoin terminal](https://blixvip.com/pump-fun-tracker?utm_source=github&utm_medium=readme&utm_campaign=pump-fun-tracker)**.
 
