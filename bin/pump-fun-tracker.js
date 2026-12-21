@@ -2,6 +2,13 @@
 import { c, footer, main, pad, parseArgs, short } from "../lib/core.js";
 import { connect, makeFilter } from "../lib/feed.js";
 
+if (process.argv.includes("--version") || process.argv.includes("-v")) {
+  const { readFileSync: _rfs } = await import("node:fs");
+  const { version: _v } = JSON.parse(_rfs(new URL("../package.json", import.meta.url), "utf8"));
+  console.log(_v);
+  process.exit(0);
+}
+
 const HELP = `pump-fun-tracker: every new pump.fun launch, live in your terminal
 
 Usage:
