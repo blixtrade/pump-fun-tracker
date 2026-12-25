@@ -1,4 +1,23 @@
-# pump.fun Tracker
+<p align="center">
+  <img src="assets/hero.svg" alt="Pump Fun Tracker" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/blixtrade/pump-fun-tracker/stargazers"><img src="https://img.shields.io/github/stars/blixtrade/pump-fun-tracker?style=for-the-badge&logo=github&color=9945ff&labelColor=0b101b" alt="Stars"></a>
+  <a href="https://github.com/blixtrade/pump-fun-tracker/actions"><img src="https://img.shields.io/github/actions/workflow/status/blixtrade/pump-fun-tracker/test.yml?style=for-the-badge&logo=githubactions&logoColor=white&label=CI&labelColor=0b101b" alt="CI"></a>
+  <img src="https://img.shields.io/badge/Dependencies-0-14f195?style=for-the-badge&labelColor=0b101b" alt="0 Dependencies">
+  <img src="https://img.shields.io/badge/Node-%E2%89%A518-5FA04E?style=for-the-badge&logo=node.js&logoColor=white&labelColor=0b101b" alt="Node">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge&labelColor=0b101b" alt="MIT"></a>
+</p>
+
+<p align="center">
+  <b><a href="https://blixtrade.github.io">🌐 Live Web Scanner</a></b> ·
+  <b><a href="https://github.com/blixtrade">🛠️ All 45+ Blix Trade Tools</a></b> ·
+  <b><a href="https://blixvip.com/?utm_source=github&utm_medium=pump-fun-tracker">⚡ Open BLIX (0% Fees)</a></b> ·
+  <b><a href="https://github.com/blixtrade/pump-fun-tracker/issues">🤝 Good First Issues</a></b>
+</p>
+
+---
 
 Every new pump.fun launch on Solana, live in your terminal, the moment it is created. Filter by dev buy, name or ticker, and see coins as they graduate from the bonding curve.
 
