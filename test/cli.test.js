@@ -35,3 +35,21 @@ test("closing the output pipe early (| head) exits quietly instead of crashing w
   assert.equal(code, 0, stderr);
   assert.doesNotMatch(stderr, /EPIPE/);
 });
+
+test("invalid numeric flags fail before opening a WebSocket (#2)", async () => {
+  const { spawnSync } = await import("node:child_process");
+  const neverConnect = 'globalThis.WebSocket = class { constructor() { throw new Error("unexpected socket"); } };';
+  const bin = join(root, "bin", "pump-fun-tracker.js");
+  for (const flag of ["--min-dev-buy", "--max-dev-buy", "--limit"]) {
+    for (const value of ["abc", "--json", "-1", "", "Infinity"]) {
+      const r = spawnSync(process.execPath, ["--import", `data:text/javascript,${encodeURIComponent(neverConnect)}`, bin, flag, value], {
+        encoding: "utf8", timeout: 3000, env: { ...process.env, BLIX_NO_FOOTER: "1" },
+      });
+      assert.equal(r.error, undefined);
+      assert.equal(r.status, 1, r.stderr);
+      assert.ok(r.stderr.includes(flag), r.stderr);
+      assert.doesNotMatch(r.stderr, /unexpected socket/);
+      assert.equal(r.stdout, "");
+    }
+  }
+});
