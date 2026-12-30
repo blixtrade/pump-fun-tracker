@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { makeFilter, parseLaunch, parseMigration } from "../lib/feed.js";
+import { makeFilter, parseLaunch, parseMigration, readOptions } from "../lib/feed.js";
 
 const raw = { signature: "sig", mint: "9hjBLBrc7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4f4pump", traderPublicKey: "BDZnRs7WZW2H8UQvBAvG5WiTZotXUv2Bdcn4fN6Fs2", txType: "create", initialBuy: 1788384, solAmount: 0.05, marketCapSol: 28.05, name: " GTA 6 GATOR ", symbol: "GATOR", uri: "https://ipfs.io/x" };
 
@@ -39,4 +39,19 @@ test("control characters are stripped from names and bad mints are dropped", () 
   assert.equal(l.symbol, "E [2JV");
   assert.equal(parseLaunch({ ...raw, mint: 'x" onmouseover="' }), null);
   assert.equal(parseMigration({ txType: "migrate", mint: "<b>" }), null);
+});
+
+
+test("readOptions validates numeric flags and preserves defaults (#2)", () => {
+  for (const flag of ["min-dev-buy", "max-dev-buy", "limit"]) {
+    for (const bad of ["abc", true, false, -1, "", " ", NaN, Infinity, null]) {
+      assert.throws(() => readOptions({ [flag]: bad }), new RegExp("--" + flag));
+    }
+  }
+  for (const bad of [0, 1.5, "2.5", Number.MAX_SAFE_INTEGER + 1]) {
+    assert.throws(() => readOptions({ limit: bad }), /--limit/);
+  }
+  assert.deepEqual(readOptions({}), { minDevBuy: 0, maxDevBuy: Infinity, limit: Infinity, name: null, exclude: null });
+  assert.deepEqual(readOptions({ "min-dev-buy": "0", "max-dev-buy": "1.25", limit: "3", name: "cat", exclude: "dog" }),
+    { minDevBuy: 0, maxDevBuy: 1.25, limit: 3, name: "cat", exclude: "dog" });
 });
