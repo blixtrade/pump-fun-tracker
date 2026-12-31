@@ -55,3 +55,9 @@ test("readOptions validates numeric flags and preserves defaults (#2)", () => {
   assert.deepEqual(readOptions({ "min-dev-buy": "0", "max-dev-buy": "1.25", limit: "3", name: "cat", exclude: "dog" }),
     { minDevBuy: 0, maxDevBuy: 1.25, limit: 3, name: "cat", exclude: "dog" });
 });
+
+test("unknownFlags ignores positional arguments and known options, preserving typo order", async () => {
+  const { unknownFlags } = await import("../lib/feed.js");
+  assert.deepEqual(unknownFlags({ _: [], json: true, exlude: "x", "min-devbuy": "5" }, ["json"]), ["exlude", "min-devbuy"]);
+  assert.deepEqual(unknownFlags({ _: [], json: false }, ["json"]), []);
+});
