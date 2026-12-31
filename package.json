@@ -1,6 +1,6 @@
 {
   "name": "pump-fun-tracker",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Live pump.fun tracker for the terminal: every new Solana memecoin launch as it happens, with dev buy, market cap and filters.",
   "type": "module",
   "bin": {
