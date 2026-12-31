@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { c, footer, main, pad, parseArgs, short } from "../lib/core.js";
-import { connect, makeFilter, readOptions } from "../lib/feed.js";
+import { connect, makeFilter, readOptions, unknownFlags } from "../lib/feed.js";
 
 if (process.argv.includes("--version") || process.argv.includes("-v")) {
   const { readFileSync: _rfs } = await import("node:fs");
@@ -8,6 +8,9 @@ if (process.argv.includes("--version") || process.argv.includes("-v")) {
   console.log(_v);
   process.exit(0);
 }
+
+const BOOLEANS = ["migrations", "json", "help"];
+const KNOWN = [...BOOLEANS, "min-dev-buy", "max-dev-buy", "name", "exclude", "limit", "version"];
 
 const HELP = `pump-fun-tracker: every new pump.fun launch, live in your terminal
 
@@ -37,8 +40,10 @@ process.stdout.on("error", (err) => {
 });
 
 main(async () => {
-  const args = parseArgs(process.argv.slice(2), { booleans: ["migrations", "json", "help"] });
+  const args = parseArgs(process.argv.slice(2), { booleans: BOOLEANS });
   if (args.help) { console.log(HELP); return; }
+  const [unknown] = unknownFlags(args, KNOWN);
+  if (unknown !== undefined) throw new Error(`Unknown option --${unknown}. Run with --help to see the options.`);
   const options = readOptions(args);
   const filter = makeFilter(options);
   const { limit } = options;
